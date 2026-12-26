@@ -1,0 +1,21 @@
+[project]
+name = "blexplain"
+version = "0.0.2"
+description = "Human-readable explanations for Bluetooth Low Energy (BLE) data."
+readme = "README.md"
+authors = [
+    { name = "Oswaldo Fabrizio De Los Santos Ascencio", email = "hi@oswwwaldo.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+blexplain = "blexplain:main"
+Homepage = "https://oswwwaldo.com"
+Repository = "https://github.com/oswwwaldo/blexplain"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"

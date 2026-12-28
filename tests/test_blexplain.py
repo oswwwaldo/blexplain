@@ -12,6 +12,12 @@ def test_explains_a_name() -> None:
 def test_bad_text_does_not_crash() -> None:
     assert explain_name(b"\xff").startswith("Name: ")
 
+def test_explains_flags() -> None:
+    assert explain_flags(b"\x06") == "Flags: discoverable, BLE only"
+
+def test_no_flags_set() -> None:
+    assert explain_flags(b"\x00") == "Flags: none"
+
 def test_flags_field_without_data() -> None:
     assert explain(bytes.fromhex("0101")) == "Flags: none"
 

@@ -38,19 +38,21 @@ def explain_name(data: bytes) -> str:
     return f'Name: {name}'
 
 def explain_flags(data: bytes) -> str:
-    """Explain a flags field (type 0x01).
+    r"""b"\x06" -> 'Flags: discoverable, BLE only'"""
+    if not data:
+        return "Flags: none"
     
-    b"\\x06" -> 'Flags: discoverable, BLE only
-    """
     flags: int = data[0]
     parts: list[str] = []
 
+    if flags & 1:
+        parts.append("discoverable for a short time")
     if flags & 2:
         parts.append("discoverable")
     if flags & 4:
         parts.append("BLE only")
 
-    return f"Flags: {', '.join(parts)}"
+    return f"Flags: {', '.join(parts) or 'none'}"
 
 
 def explain_field(field_type: int, data: bytes) -> str:

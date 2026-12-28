@@ -17,3 +17,7 @@ def test_explains_a_name_field() -> None:
 
 def test_unknown_type_shows_hex() -> None:
     assert explain_field(22, b"\x0a\x18") == "Unknown (type 22): 0a 18"
+
+def test_explains_a_full_payload() -> None:
+    payload: bytes = bytes.fromhex("0201060609564f4c2d41")
+    assert explain(payload) == "Flags: discoverable, BLE only\nName: VOL-A"

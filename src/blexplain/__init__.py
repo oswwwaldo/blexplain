@@ -55,11 +55,11 @@ def explain_flags(data: bytes) -> str:
 
 def explain_field(field_type: int, data: bytes) -> str:
     """Explain one field, based on its type."""
-    if field_type == 1:
+    if field_type == FLAGS_TYPE:
         return explain_flags(data)
-    if field_type == 9:
+    if field_type == NAME_TYPE:
         return explain_name(data)
-    return f"Unknown (type {field_type}): {data.hex(' ')}"
+    return f"Unknown (type {field_type}): {data.hex(' ') or 'no data'}"
 
 class Report:
     def __init__(self) -> None:

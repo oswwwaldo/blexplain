@@ -34,3 +34,12 @@ def explain_field(field_type: int, data: bytes) -> str:
     if field_type == 9:
         return explain_name(data)
     return f"Unknown (type {field_type}): {data.hex(' ')}"
+
+def explain(payload: bytes) -> str:
+    """Explain a BLE advertising payload in plain English."""
+    lines: list[str] = []
+
+    for field_type, data in split_fields(payload):
+        lines.append(explain_field(field_type, data))
+
+    return "\n".join(lines)

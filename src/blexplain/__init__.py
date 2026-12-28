@@ -1,6 +1,14 @@
 """Explain Bluetooth Low Energy advertising data in plain English."""
 
 import sys
+from typing import NamedTuple
+
+
+class Field(NamedTuple):
+    """One field from a BLE ad payload: its type and its data."""
+
+    field_type: int
+    data: bytes
 
 FLAGS_TYPE: int = 1
 NAME_TYPE: int = 9
@@ -8,14 +16,14 @@ NAME_TYPE: int = 9
 __all__ = ["explain"]
 
 
-def split_fields(payload: bytes) -> list[tuple[int, bytes]]:
+def split_fields(payload: bytes) -> list[Field]:
     """Cut the payload into (type, data) pairs.
 
     Each field is laid out as [length][type][data]. The length counts the
     type byte and the data, but not itself. Stops at the first field that
     is cut off, so every pair returned is complete.
     """
-    fields: list[tuple[int, bytes]] = []
+    fields: list[Field] = []
     start: int = 0
 
     while start < len(payload):
@@ -29,11 +37,10 @@ def split_fields(payload: bytes) -> list[tuple[int, bytes]]:
 
         field_type: int = payload[start + 1]
         data: bytes = payload[start + 2 : end]
-        fields.append((field_type, data))
+        fields.append(Field(field_type, data))
         start = end
 
     return fields
-
 
 def explain_name(data: bytes) -> str:
     """Explain a device name field (type 0x09).
@@ -44,14 +51,15 @@ def explain_name(data: bytes) -> str:
     >>> explain_name(b"VOL-A")
     'Name: VOL-A'
     """
+    # Devices can send invalid text, so replace bad bytes instead of crashing.
     name: str = data.decode("utf-8", errors="replace")
-    return f'Name: {name}'
+    return f"Name: {name}"
 
 def explain_flags(data: bytes) -> str:
     r"""b"\x06" -> 'Flags: discoverable, BLE only'"""
     if not data:
         return "Flags: none"
-    
+
     flags: int = data[0]
     parts: list[str] = []
 

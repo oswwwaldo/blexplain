@@ -1,5 +1,12 @@
-def main() -> None:
-    print("BLExplain")
+"""Explain Bluetooth Low Energy advertising data in plain English."""
+
+import sys
+
+FLAGS_TYPE: int = 1
+NAME_TYPE: int = 9
+
+__all__ = ["explain"]
+
 
 def split_fields(payload: bytes) -> list[tuple[int, bytes]]:
     """Cut the payload into (type, data) pairs."""
@@ -16,6 +23,7 @@ def split_fields(payload: bytes) -> list[tuple[int, bytes]]:
         start = end
 
     return fields
+
 
 def explain_name(data: bytes) -> str:
     """Explain a device name field (type 0x09).
@@ -69,3 +77,16 @@ def explain(payload: bytes) -> str:
         lines.append(explain_field(field_type, data))
 
     return "\n".join(lines)
+
+
+def main() -> None:
+    """Run from the terminal: blexplain 0201060609564f4c2d41"""
+    if len(sys.argv) != 2:
+        sys.exit("Usage: blexplain HEX")
+
+    try:
+        payload: bytes = bytes.fromhex(sys.argv[1])
+    except ValueError:
+        sys.exit("That isn't valid hex. Example: blexplain 0201060609564f4c2d41")
+
+    print(explain(payload))

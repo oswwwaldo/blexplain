@@ -13,3 +13,9 @@ def explain_name(data: bytes) -> str:
     """
     name: str = data.decode("utf-8", errors="replace")
     return f'Name: {name}'
+
+def explain_field(field_type: int, data: bytes) -> str:
+    """Explain one field, based on its type."""
+    if field_type == 9:
+        return explain_name(data)
+    return f"Unknown (type {field_type}): {data.hex(' ')}"

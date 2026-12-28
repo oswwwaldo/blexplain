@@ -1,7 +1,6 @@
 def main() -> None:
-    print("Hello from blexplain!")
-    print("This package is still in active development")
-    print("Please stand by.")
+    print("BLExplain")
+
 def split_fields(payload: bytes) -> list[tuple[int, bytes]]:
     """Cut the payload into (type, data) pairs."""
     fields: list[tuple[int, bytes]] = []
@@ -17,6 +16,7 @@ def split_fields(payload: bytes) -> list[tuple[int, bytes]]:
         start = end
 
     return fields
+
 def explain_name(data: bytes) -> str:
     """Explain a device name field (type 0x09).
 
@@ -43,6 +43,8 @@ def explain_flags(data: bytes) -> str:
         parts.append("BLE only")
 
     return f"Flags: {', '.join(parts)}"
+
+
 def explain_field(field_type: int, data: bytes) -> str:
     """Explain one field, based on its type."""
     if field_type == 1:
@@ -50,6 +52,14 @@ def explain_field(field_type: int, data: bytes) -> str:
     if field_type == 9:
         return explain_name(data)
     return f"Unknown (type {field_type}): {data.hex(' ')}"
+
+class Report:
+    def __init__(self) -> None:
+        pass
+
+def explain_ad() -> Report:
+    """Generate a full multi-line report explaining the advertisement"""
+    raise NotImplementedError
 
 def explain(payload: bytes) -> str:
     """Explain a BLE advertising payload in plain English."""

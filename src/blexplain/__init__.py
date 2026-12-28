@@ -65,11 +65,14 @@ def explain_flags(data: bytes) -> str:
 
     if flags & 1:
         parts.append("discoverable for a short time")
+    if flags & 1:
+        parts.append("discoverable for a short time")
     if flags & 2:
         parts.append("discoverable")
     if flags & 4:
         parts.append("BLE only")
 
+    return f"Flags: {', '.join(parts) or 'none'}"
     return f"Flags: {', '.join(parts) or 'none'}"
 
 

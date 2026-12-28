@@ -9,15 +9,25 @@ __all__ = ["explain"]
 
 
 def split_fields(payload: bytes) -> list[tuple[int, bytes]]:
-    """Cut the payload into (type, data) pairs."""
+    """Cut the payload into (type, data) pairs.
+
+    Each field is laid out as [length][type][data]. The length counts the
+    type byte and the data, but not itself. Stops at the first field that
+    is cut off, so every pair returned is complete.
+    """
     fields: list[tuple[int, bytes]] = []
     start: int = 0
 
     while start < len(payload):
-        print("start is", start)
         length: int = payload[start]
-        field_type: int = payload[start + 1]
         end: int = start + 1 + length
+
+        # A length of 0 means the rest is padding.
+        # An end past the payload means this field was cut off.
+        if length == 0 or end > len(payload):
+            break
+
+        field_type: int = payload[start + 1]
         data: bytes = payload[start + 2 : end]
         fields.append((field_type, data))
         start = end

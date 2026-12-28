@@ -11,3 +11,4 @@ wheels/
 .env
 PACKAGE.md
 PUBLISHING.md
+src/blexplain/debug.py

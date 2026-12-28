@@ -70,11 +70,28 @@ def explain_ad() -> Report:
     raise NotImplementedError
 
 def explain(payload: bytes) -> str:
-    """Explain a BLE advertising payload in plain English."""
+    """Explain a BLE advertising payload in plain English.
+
+    Returns one line per field. If the payload is cut off, the last line
+    says how much is missing.
+
+    >>> print(explain(bytes.fromhex("0201060609564f4c2d41")))
+    Flags: discoverable, BLE only
+    Name: VOL-A
+    """
     lines: list[str] = []
+    bytes_read: int = 0
 
     for field_type, data in split_fields(payload):
         lines.append(explain_field(field_type, data))
+        bytes_read += 2 + len(data)  # the length byte, the type byte, the data
+
+    leftover: bytes = payload[bytes_read:]
+    if leftover and leftover[0] != 0:
+        lines.append(f"Cut off: expected {leftover[0]} bytes, got {len(leftover) - 1}")
+
+    if not lines:
+        return "Empty payload"
 
     return "\n".join(lines)
 

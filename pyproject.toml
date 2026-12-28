@@ -1,6 +1,6 @@
 [project]
 name = "blexplain"
-version = "0.0.2"
+version = "0.0.1"
 description = "Human-readable explanations for Bluetooth Low Energy (BLE) data."
 readme = "README.md"
 authors = [
@@ -10,12 +10,33 @@ requires-python = ">=3.12"
 dependencies = []
 license = "MIT"
 license-files = ["LICENSE"]
+keywords = ["bluetooth", "ble", "bluetooth-low-energy", "advertising", "parser"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Education",
+    "Typing :: Typed",
+]
 
 [project.scripts]
 blexplain = "blexplain:main"
+
+[project.urls]
 Homepage = "https://oswwwaldo.com"
 Repository = "https://github.com/oswwwaldo/blexplain"
+Issues = "https://github.com/oswwwaldo/blexplain/issues"
 
 [build-system]
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

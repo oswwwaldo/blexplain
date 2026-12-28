@@ -1,14 +1,14 @@
 # BLExplain
 
-[![PyPI version](https://shields.io)](https://pypi.org)
-[![Python versions](https://shields.io)](https://pypi.org)
-[![License](https://shields.io)](https://pypi.org)
+[![PyPI version](https://img.shields.io/pypi/v/blexplain)](https://pypi.org/project/blexplain/)
+[![Python versions](https://img.shields.io/pypi/pyversions/blexplain)](https://pypi.org/project/blexplain/)
+[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oswwwaldo/blexplain/blob/main/LICENSE)
 
 **Human-readable explanations for Bluetooth Low Energy (BLE) data.**
 
 `blexplain` turns raw BLE advertising frames, manufacturer company IDs, and GATT UUIDs into clear, structured, human-readable explanations—built for debugging, telemetry, and protocol inspection.
 
-> **Status:** Early namespace release (`0.0.2`). Core parsing and lookup APIs are actively in development.
+> **Status:** Early release (`0.0.1`). Core parsing and lookup APIs are actively in development.
 
 ---
 

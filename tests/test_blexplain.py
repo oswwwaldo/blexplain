@@ -1,4 +1,4 @@
-from blexplain import explain_field, explain_name, split_fields
+from blexplain import explain, explain_field, explain_name, split_fields
 
 
 def test_splits_two_fields() -> None:

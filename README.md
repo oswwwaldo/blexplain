@@ -2,23 +2,25 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/blexplain)](https://pypi.org/project/blexplain/)
 [![Python versions](https://img.shields.io/pypi/pyversions/blexplain)](https://pypi.org/project/blexplain/)
-[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oswwwaldo/blexplain/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oswwwaldo/blexplain/blob/master/LICENSE)
 
 **Human-readable explanations for Bluetooth Low Energy (BLE) data.**
 
-`blexplain` turns raw BLE advertising frames, manufacturer company IDs, and GATT UUIDs into clear, structured, human-readable explanations—built for debugging, telemetry, and protocol inspection.
+`blexplain` takes the raw bytes a BLE device broadcasts and tells you what they say, one line per field. It currently explains flags and device names, and shows anything else as hex.
 
-> **Status:** Early release (`0.0.1`). Core parsing and lookup APIs are actively in development.
+<!-- 
+`blexplain` turns raw BLE advertising frames, manufacturer company IDs, and GATT UUIDs into clear, structured, human-readable explanations—built for debugging, telemetry, and protocol inspection. 
+-->
 
----
+> **Status:** Early release (`0.0.1`). Explains flags and names. More field types are planned.
 
 ## Who It's For
 
-BLE devices constantly broadcast small packets that anyone nearby can pick up. `blexplain` is for people who are learning BLE and want to see, in plain English, what a device is revealing.
+![A BLE payload split into two fields, which blexplain explains as "Flags: discoverable, BLE only" and "Name: VOL-A"](https://raw.githubusercontent.com/oswwwaldo/blexplain/master/docs/payload-diagram.png)
+
+BLE devices constantly broadcast small packets that anyone nearby can pick up. `blexplain` is for people who are learning BLE and want to see, in plain English, what a device is revealing. It is meant to be a small library for projects that need a quick way to read incoming packet information and standardize how that information is returned to the terminal.
 
 This is just a project I'm doing for fun and for my own internal work. For production parsing, I'd recommend [`bluetooth-data-tools`](https://pypi.org/project/bluetooth-data-tools/) instead.
-
----
 
 ## Installation
 
@@ -36,36 +38,45 @@ Or with `pip`:
 pip install blexplain
 ```
 
----
+## What It Does
 
-## Planned Features
+- **Field splitting:** Reads the length-type-value (LTV) structure of an advertising payload.
+- **Flags and names:** Explains flags and complete device names.
+- **Safe with bad data:** Shows unknown types as hex and says when a payload was cut off.
+- **Zero dependencies:** Pure Python, with nothing else to install.
 
-- **Advertising Data (AD) Breakdown:** Parse length-type-value (LTV) structures and decode standard AD types (Flags, Local Name, TX Power, Service Data, etc.).
-- **Company ID Lookups:** Resolve 16-bit Bluetooth SIG Manufacturer Specific Data company identifiers to vendor names.
-- **GATT Service & Characteristic Decoding:** Translate standard 16-bit and 128-bit UUIDs into human-readable names and descriptions.
-- **Zero-Dependency Core:** Lightweight, pure-Python design that works cleanly alongside libraries like `bleak` or MicroPython packet captures.
+## Planned
 
----
+- **More field types:** Short names, TX power, service UUIDs and service data.
+- **Company ID lookups:** Turn 16-bit manufacturer IDs into company names.
+- **Service and characteristic names:** Turn 16-bit and 128-bit GATT UUIDs into readable names.
 
-## Quick Example (Target API)
+## Quick Example
 
 ```python
-import blexplain
+from blexplain import explain
 
-raw_ad = bytes.fromhex("0201060909424c452d4e6f6465")
-report = blexplain.explain_ad(raw_ad)
-
-print(report)
+payload = bytes.fromhex("0201060609564f4c2d41")
+print(explain(payload))
 ```
 
----
+```text
+Flags: discoverable, BLE only
+Name: VOL-A
+```
+
+Or from the terminal:
+
+```bash
+blexplain 0201060609564f4c2d41
+```
 
 ## Development
 
 Clone the repository and set up your local environment with `uv`:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/oswwwaldo/blexplain.git
 cd blexplain
 uv sync
 ```
@@ -75,8 +86,6 @@ Run tests:
 ```bash
 uv run pytest
 ```
-
----
 
 ## License
 

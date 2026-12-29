@@ -1,6 +1,6 @@
 [project]
 name = "blexplain"
-version = "0.1.0"
+version = "0.1.1"
 description = "Human-readable explanations for Bluetooth Low Energy (BLE) data."
 readme = "README.md"
 authors = [

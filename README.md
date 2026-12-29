@@ -12,7 +12,7 @@
 `blexplain` turns raw BLE advertising frames, manufacturer company IDs, and GATT UUIDs into clear, structured, human-readable explanations—built for debugging, telemetry, and protocol inspection. 
 -->
 
-> **Status:** Early release (`0.0.1`). Explains flags and names. More field types are planned.
+> **Status:** Early release (`0.1.0`). Explains flags and names. More field types are planned.
 
 ## Who It's For
 
@@ -86,6 +86,14 @@ Run tests:
 ```bash
 uv run pytest
 ```
+
+## Author
+
+Made by [Oswaldo De Los Santos](https://oswwwaldo.com).
+
+Found a bug or have an idea? [Open an issue](https://github.com/oswwwaldo/blexplain/issues).
+
+You can also reach me via email: `hi@oswwwaldo.com`
 
 ## License
 

@@ -16,7 +16,7 @@
 
 ## Who It's For
 
-![A BLE payload split into two fields, which blexplain explains as "Flags: discoverable, BLE only" and "Name: VOL-A"](https://raw.githubusercontent.com/oswwwaldo/blexplain/master/docs/payload-diagram.png)
+![A BLE payload split into two fields, which blexplain explains as "Flags: discoverable, BLE only" and "Name: VOL-A"](https://raw.githubusercontent.com/oswwwaldo/blexplain/master/docs/payload-diagram.jpg)
 
 BLE devices constantly broadcast small packets that anyone nearby can pick up. `blexplain` is for people who are learning BLE and want to see, in plain English, what a device is revealing. It is meant to be a small library for projects that need a quick way to read incoming packet information and standardize how that information is returned to the terminal.
 
